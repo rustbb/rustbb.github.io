@@ -83,7 +83,7 @@ FAIL  telegram API  Telegram rejects the token: copy it again from @BotFather (/
 1 problem to fix, 1 warning
 ```
 
-It checks the public address, the bot's token and username, the proxy setting against the listen address, the registration mode and first administrator, the custom stylesheet, and the database: whether it opens, and whether migrations are pending or come from a newer version. It asks Telegram whether the token works and belongs to the named bot; `--offline` skips that. It creates and migrates nothing, and exits with status 1 if anything fails. Run it after changing the settings, and with a new binary before upgrading.
+It checks the public address, the bot's token and username, the proxy setting against the listen address, the registration mode and first administrator, the custom stylesheet, and the database: whether it opens, and whether migrations are pending or come from a newer version. It asks Telegram whether the token works and belongs to the named bot, and, if the [update check](upgrading.md#learning-of-new-releases) is on, asks GitHub for the newest release once (`warn` when it is newer, or cannot be reached); `--offline` skips both. It creates and migrates nothing, and exits with status 1 if anything fails. Run it after changing the settings, and with a new binary before upgrading.
 
 ## On a server with systemd
 

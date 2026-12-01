@@ -16,7 +16,7 @@
 | Topics: sticky, announcements, locked | Topics: pinned, locked |
 | Posts, with their formatting, quotes, code, lists and links | Posts in Markdown. Images from other sites become links, as RustBB shows no images from elsewhere. Colours, sizes and fonts are dropped; the text stays. |
 | Edits | The time of the last edit and who made it |
-| Soft-deleted posts | Deleted posts, which moderators still see |
+| Soft-deleted posts | Deleted posts, which moderators still see, with who deleted them |
 | Posts by guests and by deleted members | Posts by one account called `guest`, each starting with the name the guest gave |
 | Attached images (JPEG, PNG, GIF, WebP) | Images attached to the posts |
 | Polls | [Polls](moderation.md#polls) with their options in the same order, how many each member may choose, and their end. Members' votes come over; votes by guests and by accounts left out do not, so counts can be lower than phpBB showed. Votes stay anonymous. A poll keeps more than ten options, or an end further away than 90 days, if it had them. |

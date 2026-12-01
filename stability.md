@@ -43,7 +43,7 @@ These addresses keep working, for links, bookmarks, feed readers, search engines
 | --- | --- |
 | `/` | The front page |
 | `/f/{id}`, `/f/{id}/{slug}` | A forum |
-| `/t/{id}`, `/t/{id}/{slug}` | A topic |
+| `/t/{id}`, `/t/{id}/{slug}` | A topic; a topic [merged into another](moderation.md#splitting-and-merging-topics) redirects there, as do its other addresses below |
 | `/p/{id}` | A post, on its page of its topic |
 | `/unread/{id}` | A topic's first unread post |
 | `/u/{username}` | A member's profile |

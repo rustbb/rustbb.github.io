@@ -6,6 +6,86 @@ rolled back without the backup taken before the upgrade.
 
 A release tag `vX.Y.Z` needs a `## X.Y.Z` section here.
 
+## 0.9.2
+
+The first published 0.9 release. 0.9.0 and 0.9.1 were tagged but never
+published: 0.9.0's release was held back for the advisories below, and
+0.9.1's release build ran out of disk. 0.9.2 is 0.9.1's code with the
+release build fixed, so read the 0.9.0 section too when upgrading from 0.8.
+
+Migrates the database when upgrading from 0.8: migrations 0023 and 0024,
+from 0.9.0. Nothing changes the database after 0.9.0.
+
+On top of 0.9.0, three dependencies with advisories published since it
+are updated:
+
+- **ammonia** 4.2.4 to 4.2.5 (RUSTSEC-2026-0533). Embedded SVG and MathML
+  could get past HTML sanitizing as a mutation XSS. RustBB renders the
+  text members write through ammonia, so a member could have placed script
+  in a post. Upgrade.
+- **url** 2.5.8 to 2.5.9 (RUSTSEC-2026-0592): a stack overflow in
+  `Url::origin()` on nested `blob:` URLs.
+- **cookie** 0.18.2 to 0.18.3 (RUSTSEC-2026-0594): private cookie nonces
+  could repeat in a process that forks. RustBB doesn't fork.
+- Two advisories are acknowledged rather than fixed, with the reasons in
+  `deny.toml`: the SQLite `-wal` page-size bug (RUSTSEC-2026-0459; no sqlx
+  release allows the fixed SQLite yet, and RustBB opens only its own
+  database), and chrono being unmaintained (RUSTSEC-2026-0543; not a
+  vulnerability).
+
+## 0.9.1
+
+Tagged, never published: its release build ran out of disk. Its changes
+are in 0.9.2. Does not migrate the database.
+
+## 0.9.0
+
+Splitting and merging topics, an opt-in check for new releases, and
+fixes to deleted posts, large uploads and feeds.
+
+Migrates the database: migrations 0023 and 0024.
+
+Splitting and merging topics:
+
+- Moderators split posts off a topic, into a new topic or another one,
+  ticking them on its **Split** page, and **Merge** a topic into another,
+  named by its number or address. Forum moderators can within the forums
+  they moderate. The log records both.
+- Posts keep their numbers and addresses and are shown in the order they
+  were written. The first post of a topic stays with it. A merge brings
+  the topic's poll along, unless both topics have one.
+- Read marks follow the posts without hiding anything unseen, watchers
+  carry over, and nobody gets a bot message about it.
+- A merged topic's addresses redirect permanently to the topic it went
+  into (migration 0024). See [Splitting and merging
+  topics](moderation.md#splitting-and-merging-topics).
+
+Update check:
+
+- With `RUSTBB_UPDATE_CHECK=1`, RustBB asks GitHub once a day whether a
+  newer release is out, and the Admin page says so, with a link to its
+  notes. It is off unless set. Each check is one HEAD request to
+  `https://github.com/rustbb/releases/releases/latest`, saying only
+  `User-Agent: RustBB`; nothing about the forum is sent. See [Learning of
+  new releases](upgrading.md#learning-of-new-releases).
+- `rustbb check` says whether it is on, and tries it once when it is.
+
+Fixes:
+
+- Deleting a post no longer names the moderator who deleted it as the
+  author of its last text in the edit history. The forum's moderators see
+  who deleted a post, and when, on the topic and in its history; its
+  author's data export says whether they or a moderator deleted it.
+  Migration 0023 finds who deleted the posts deleted before it from the
+  moderation log (a moderator's deletion is logged, an author's own is
+  not) and puts back their last editor. `rustbb import phpbb` brings over
+  who deleted a post.
+- An image larger than `RUSTBB_UPLOAD_MAX_MB` is refused as it arrives:
+  only that much of it is kept in memory, not the whole file.
+- Feeds make links to the forum absolute in the HTML itself, so a post
+  that shows `href="/x"` as code no longer gets the forum's address in
+  it.
+
 ## 0.8.0
 
 Pages that keep themselves up to date, and an importer for SMF forums,

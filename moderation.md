@@ -9,7 +9,7 @@ Under **Admin → Users**, an administrator gives a member a role:
 - **Moderator** moderates every forum.
 - **Administrator** moderates every forum and runs the site (settings, forums, members, bans).
 
-A member can also moderate some forums only: under **Admin → Categories & forums**, each forum has a field for its moderators' usernames, separated by commas. They can then do in those forums what a moderator does: lock, unlock, pin and unpin topics; move them between forums they moderate; edit and delete anyone's posts; delete topics; reply in locked topics; see deleted posts and edit history; remove members' reactions; add, close and delete polls; and deal with reports. Elsewhere they are members.
+A member can also moderate some forums only: under **Admin → Categories & forums**, each forum has a field for its moderators' usernames, separated by commas. They can then do in those forums what a moderator does: lock, unlock, pin and unpin topics; move them between forums they moderate; split and merge them ([below](#splitting-and-merging-topics)); edit and delete anyone's posts; delete topics; reply in locked topics; see deleted posts and edit history; remove members' reactions; add, close and delete polls; and deal with reports. Elsewhere they are members.
 
 ## Who may read and post
 
@@ -42,9 +42,19 @@ Moderators who sign in with Telegram also get a message from the bot about each 
 
 Reported [private messages](#private-messages) go to the moderators everywhere and the administrators only, not to forum moderators, in a section of the same queue: the reported message, up to five before it in the conversation, and who reported it and why. Nothing else of the conversation is shown. **Dismiss** closes their reports; messages cannot be deleted, so for abuse, ban the sender under **Admin → Users**.
 
+## Splitting and merging topics
+
+When a discussion wanders off, a moderator can move posts out of a topic, and join two topics about the same thing. Both work in the forums they moderate, on both sides, and both are in [the log](#the-log). Posts always keep their numbers, their addresses (`/p/123`), their reactions, images and reports, and they are shown in the order they were written: a post moved into an older topic takes its place among that topic's posts.
+
+**Split**, at the top of a topic, lists its posts a page at a time, each with a checkbox; the first post stays, so a topic never loses its opening post. The ticked posts go into a new topic, with a title and a forum, or into another topic, named by its number, its address or the address of a post in it. A new topic is started by the author of its first post, and whoever watched the old topic watches the new one too. Members' read marks come along, so nothing turns new or is hidden; moving posts into another topic leaves it read only as far as the lower of each member's two marks. A topic's poll stays with it.
+
+**Merge** takes the topic's other topic, by number or address, and shows both before anything happens. The topic's posts go into the other one, which keeps its title; its poll comes along, unless both have one (delete one first). Its watchers watch the other topic, and members' read marks become the lower of the two, so posts they have not seen show as new. The merged topic is gone, but its addresses, `/t/12`, `/t/12/title`, its first unread post and its feeds, redirect permanently to the other topic, also after that one is merged in turn. Deleting the topic they lead to ends the redirects. Nobody gets a bot message about a split or a merge.
+
 ## Edit history
 
 When a post is edited, its earlier text is kept. The post's author and the forum's moderators see **history** next to "edited", with every version, newest first. Other members only see that the post was edited, and when.
+
+A deleted post stays for the forum's moderators, marked "[deleted]", with who deleted it and when, also in its history. Its author only sees, in the history, that it is gone, not who deleted it.
 
 ## Reactions
 

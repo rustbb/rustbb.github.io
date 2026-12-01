@@ -20,7 +20,7 @@ What RustBB does to protect a forum and its members, and what is left to the ope
 
 - [Privacy](privacy.md) lists everything RustBB stores about members, and how they download it or delete their account.
 - The request log records paths only, never query strings, so login data and codes never reach log files.
-- RustBB sends nothing about the forum or its members to its author. It talks to `api.telegram.org` only to send the bot messages described in [Telegram](telegram.md#requests), and to the OpenID Connect providers and GitHub you set up, only while someone signs in.
+- RustBB sends nothing about the forum or its members to its author. It talks to `api.telegram.org` only to send the bot messages described in [Telegram](telegram.md#requests), to the OpenID Connect providers and GitHub you set up, only while someone signs in, and, if you turn the [update check](upgrading.md#learning-of-new-releases) on, to GitHub once a day for the newest release's version, sending nothing about the forum.
 
 ## Reporting a vulnerability
 

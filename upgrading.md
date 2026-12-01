@@ -2,6 +2,14 @@
 
 An upgrade replaces the binary or the image; the database stays where it is. Migrations run when the new version starts, after it has backed up the database.
 
+## Learning of new releases
+
+New releases are announced on [GitHub](https://github.com/rustbb/releases/releases), which can notify you of them (**Watch → Custom → Releases**), and in the package repositories your system already updates from.
+
+RustBB can also look for you. With `RUSTBB_UPDATE_CHECK=1` it asks once a day, starting a minute after it starts, and when a newer release is out, the Admin page says so with a link to its notes, and the log gets one line the first time it is seen. It is off unless you set it.
+
+Each check is one HEAD request to `https://github.com/rustbb/releases/releases/latest`, which points to the newest release; RustBB reads the version from where it points and does not follow it. The request carries no cookies and says only `User-Agent: RustBB`: not the forum's address, its version or anything about its members. GitHub sees the server's IP address, as for any request, under [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). [`rustbb check`](command-line.md#checking-the-setup) tries the request once when the check is on.
+
 ## Before you upgrade
 
 1. Read the [changelog](changelog.md) for every release since yours. Each one says whether it migrates the database.
@@ -10,7 +18,7 @@ An upgrade replaces the binary or the image; the database stays where it is. Mig
 
 ## The automatic backup
 
-When a new version finds migrations to apply, it first writes a copy of the database next to it, named after the version and the time, such as `rustbb-before-0.8.0-20261105T120000Z.db` in `/var/lib/rustbb/`. If the copy cannot be written, nothing is migrated and the forum does not start. The log says where the copy went.
+When a new version finds migrations to apply, it first writes a copy of the database next to it, named after the version and the time, such as `rustbb-before-0.9.2-20261201T120000Z.db` in `/var/lib/rustbb/`. If the copy cannot be written, nothing is migrated and the forum does not start. The log says where the copy went.
 
 These copies are not removed by RustBB. Keep the newest until the new version has run for a while, and delete older ones when you no longer need them. Your own regular backups ([Deployment](deployment.md#backups)) are separate.
 
@@ -33,7 +41,7 @@ If you pinned `api.telegram.org` to an IPv4 address in `/etc/hosts` because 0.4 
 ## With Docker
 
 ```sh
-docker pull ofkindness/rustbb:0.8.0
+docker pull ofkindness/rustbb:0.9.2
 docker rm -f rustbb
 docker run -d --name rustbb ...    # as before, with the new tag
 ```
@@ -58,7 +66,7 @@ sha256sum -c --ignore-missing SHA256SUMS    # shasum -a 256 -c on macOS
 The image is signed the same way, and carries its software bill of materials (CycloneDX) as a signed attestation:
 
 ```sh
-cosign verify ofkindness/rustbb:0.8.0 \
+cosign verify ofkindness/rustbb:0.9.2 \
     --certificate-identity https://github.com/rustbb/rustbb/.github/workflows/publish.yml@refs/heads/main \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
