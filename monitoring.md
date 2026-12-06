@@ -22,7 +22,7 @@ The metrics need no password, so keep the address private: `127.0.0.1` when Prom
 
 ```sh
 docker run -d -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 \
-  -e RUSTBB_METRICS_BIND=0.0.0.0:9090 -v rustbb:/var/lib/rustbb --env-file env ofkindness/rustbb:0.9.2
+  -e RUSTBB_METRICS_BIND=0.0.0.0:9090 -v rustbb:/var/lib/rustbb --env-file env ofkindness/rustbb:0.10.0
 ```
 
 | Metric | Type | Meaning |
@@ -36,6 +36,8 @@ docker run -d -p 127.0.0.1:8080:8080 -p 127.0.0.1:9090:9090 \
 | `rustbb_db_connections` | gauge | Open database connections |
 | `rustbb_live_connections` | gauge | Pages open now that RustBB keeps up to date ([Live updates](deployment.md#live-updates)) |
 | `rustbb_db_size_bytes` | gauge | The database file and its write-ahead log |
+| `rustbb_backup_offsite_time_seconds` | gauge | When the backups were last sent off-site, in Unix seconds, since the forum started; absent until then. Alert when it is more than two days old |
+| `rustbb_backup_time_seconds` | gauge | When the newest backup in `RUSTBB_BACKUP_PATH` was made, in Unix seconds; absent without one. Alert when it is more than two days old |
 | `rustbb_users`, `rustbb_topics`, `rustbb_posts` | gauge | Accounts, topics and posts that are not deleted |
 | `rustbb_sessions` | gauge | Sign-ins that have not expired |
 | `rustbb_notifications_total` | counter | Tries at sending [bot notifications](telegram.md#notifications), by `outcome`: `sent` or `failed` |

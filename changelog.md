@@ -6,6 +6,692 @@ rolled back without the backup taken before the upgrade.
 
 A release tag `vX.Y.Z` needs a `## X.Y.Z` section here.
 
+## 0.10.0
+
+Notifications on the forum, by email and by browser push; signing up with
+a passkey and signing in by email; backups by the forum itself, off-site
+too; member groups, subforums, display names, profile fields, signatures
+and ranks; drafts, bookmarks, spoilers, files, and attachments where the
+post puts them; warnings, time outs, notes on members, limits for new
+members and posts that wait for a moderator; much more from phpBB and SMF,
+SMF 1.1 included; and seven internal security reviews, whose findings are
+fixed here. 0.9.2's dependency updates are in it too.
+
+Migrates the database: migrations 0025 to 0063 from 0.9.2, and 0023 and
+0024 before them from 0.8 (read 0.9.0's section too). Before migrating, the
+forum writes a copy of the database beside it ([The automatic
+backup](upgrading.md#the-automatic-backup)). That copy is the way back:
+0.9.2 refuses the migrated database, so going back means putting the copy
+in place and losing what was posted since ([Going
+back](upgrading.md#going-back)).
+
+### Security
+
+The eighth internal security pass, over what came since the seventh: six
+Low findings and two of Info, all fixed. A topic's poll changes only
+while its author could still edit the first post, within the time for
+editing and without a moderator's lock; an edit of attachments alone keeps
+who edited the post before, and why, in its history; an import no longer
+bans the addresses phpBB's founder, administrators and excluded accounts,
+or SMF's administrators, last came from, nor an account phpBB excluded
+from bans, and a phpBB exclusion such as `2a02*` keeps IPv6 addresses out
+of the bans too; a member's data export leaves out why a post was edited
+where they can no longer read it; sorted lists of a forum's topics ask not
+to be indexed; a reason for an edit cannot turn the text after it around;
+members edit their posts only where they may still reply; an edit that
+changes only its reason is saved; and a phpBB exclusion from bans that had
+ended no longer spares anyone. No migration. See [Security](security.md).
+
+The seventh internal security pass, over what came since the sixth: eight
+Low findings, all fixed (two as far as they go), and eighteen of Info,
+thirteen fixed and the rest left knowingly. Sign-in links count a
+mailbox once whatever its `+tag`, with a share for each network, so asking
+from one network no longer locks its owner out; administrators no longer
+see the address a member signs in with, nor a birthday the member hides
+while viewing the forum as them; an import from a phpBB forum that showed
+no birthdays keeps them hidden, and the box to show one's birthday starts
+empty; a link counts once an hour for each member or network and not for
+crawlers; members and visitors count topic views in rooms of their own,
+an IPv6 visitor by their /48, and pages show the counts written each
+minute; messages to members are in the log for administrators alone, go a
+few batches at a time between other notifications, and fit Telegram
+however written; only the images the forum writes itself show in posts.
+No migration. See [Security](security.md).
+
+The sixth internal security pass, over what came since the fifth: nine
+Low findings and ten of Info, fifteen fixed, four left knowingly. A
+browser gets push notifications only while it is signed in: signing out,
+or ending a session under Sessions, stops them there (migration 0054). The
+bell leaves out replies and messages by members one blocks, and what was
+written in a conversation while one was away from it; the moderation log
+no longer shows a moderator the notes about them; text a spoiler or
+`<details>` hides no longer shows in link previews, search results or
+feeds; imported spoilers inside bold, links, lists or tables stay hidden;
+posts with many spoiler marks, and hostile dumps, no longer cost time
+that grows with their square. See [Security](security.md).
+
+A fifth internal security pass, over announcements, moderating many
+topics, advanced search, conversations of several, display names,
+friends, profile fields, the daily digest and what the importers bring of
+them: three Medium, twelve Low and four Info findings fixed, each with a
+test but one race, and listed in [Security](security.md#reviews). Display names
+that look like another's are refused, and names taken already are
+compared the new way; imported messages sent unseen (Bcc) are no longer
+shown to the other recipients; and `--files` reads only plain files
+inside the directory given. Migration 0049 (an index for topics by
+author, and display names' keys folded again). New fuzz targets for
+profile-field values and display names.
+
+Security, from a second internal review of what came after 0.7.0 (the
+details are in [Security](security.md#reviews)):
+
+- New members' links are checked on what their text renders to as well,
+  so links written another way (protocol-relative, with entities or
+  escapes, by reference) no longer get past the limit.
+- Administrators can no longer make a recovery code for another
+  administrator in the browser (`rustbb user recover` still can), and a
+  member's recovery code ends when they sign in.
+- Backup copies and their directory are readable by the forum's own
+  account only; they hold sessions and email addresses.
+- Smaller fixes: the logo no longer brings back the view-as switch the
+  server turned off; waiting replies follow their topic when it moves
+  or merges; only moderators of every forum trust by approving; two
+  moderators acting on one waiting post at once no longer publish it
+  twice or after its deletion; confirmation emails are limited per
+  address and per forum; email links' tokens stay out of the log; the
+  sender's name is quoted; off-site transfers have time limits and no
+  redirects, listings and fetched images are limited, and an endpoint
+  with a user name is refused; a copy dated ahead of the clock no longer
+  stops backups.
+- Off-site copies are secret but not genuine: turn on versioning for the
+  bucket ([Deployment](deployment.md#off-site-copies)).
+- From a third internal review, of what Phases 12 to 14 added (the
+  details are in [Security](security.md#reviews)): a merged topic's old
+  address no longer leads into a forum the visitor cannot read; an
+  administrator viewing as a member no longer sees their private message
+  drafts; a timed-out member can no longer change "About me" or the
+  avatar; the importers keep members their source refused out of group
+  forums; data exports, open pages and the log no longer name topics
+  their readers may not read; warnings follow their post; drafts are
+  limited; a block stops notifications already queued; visitors count by
+  network.
+- From a fourth internal review, of what Phases 15 to 17 and the
+  importers' accounts for names added (the details are in
+  [Security](security.md#reviews)): a reply, split or merge racing a
+  topic's deletion no longer leaves posts in it that search, files and
+  bookmarks would show; data exports and drafts no longer name deleted
+  topics; censored words also apply to raw HTML, `title` attributes and
+  words split by invisible characters, and a long list costs less; a
+  signature stays as tall as its three lines, and a horizontal rule
+  takes no size; rank images are served; a draft's topic title is
+  censored; clearing a signature and moving forums check again under
+  the lock; the importers refuse forums nested in a loop, make no
+  account for a name whose posts were all deleted there, and always find
+  a free name; claim codes are in the moderation log, and an imported
+  administrator's is made on the server only (`rustbb user claim`).
+- One dependency fewer: chrono, now unmaintained (RUSTSEC-2026-0543), is
+  replaced by a few lines of RustBB's own for its dates, all in UTC.
+  Dates read and write as before.
+
+An advisory acknowledged rather than fixed:
+
+- RustBB still bundles SQLite 3.51.3, which has CVE-2026-119375
+  (RUSTSEC-2026-0459): reading a database together with a crafted `-wal`
+  file can return stale memory. The fixed SQLite 3.54 needs an sqlx
+  release that is not out yet; RustBB will take it when it is. RustBB
+  opens only its own database, so a forum is exposed only if someone
+  else could write the database's directory, and then they could change
+  the database anyway.
+
+### Signing in and members
+
+Signing up with a passkey, and recovery codes:
+
+- With **Allow sign-up with a passkey alone** on under **Admin →
+  Settings** (off by default), newcomers sign up with a passkey and a
+  username, without a Telegram, GitHub or other account. The registration
+  mode still applies: an invitation code anyone may use in `INVITE` mode,
+  nobody in `CLOSED`; and at most three sign-ups an hour come from one
+  network. See [Signing up with a
+  passkey](sign-in.md#signing-up-with-a-passkey).
+- Administrators make a recovery code for a member who has lost their way
+  to sign in, such as their only passkey: the **Recovery code** button
+  under **Admin → Users**, or `rustbb user recover <username>`. It works
+  once, for 7 days, and the moderation log records it. The member enters
+  it under **Have a code from an administrator?** on the login page and
+  makes a new passkey, or on the registration page after signing in
+  another way (migration 0025 adds the code's kind to the claim codes'
+  table). See [Recovery codes](sign-in.md#recovery-codes).
+- Claim codes for imported accounts can now be used the same way, with a
+  passkey from the login page. The registration page's **Had an account
+  on the old forum?** is now **Have a code from an administrator?**, for
+  both kinds of code.
+- **Settings → Sign-in** asks members with a single way to sign in to add
+  a second.
+
+Signing in by email: where the forum sends email and an administrator
+allows it (**Admin → Settings**, or `rustbb settings set email-signin
+on`), the login page sends a link that signs in once, within 15 minutes,
+in the browser that asked; an address nobody has joins, with the rules
+and an invitation code as for the other ways in. Members add email as a
+way in under **Settings → Sign-in**, and it then gets their
+notifications. The page says the same whether or not an address has an
+account, and links are limited per network, per address and for the
+forum. Migration 0058. See [Sign-in](sign-in.md#signing-in-by-email).
+
+The forum's rules: administrators write them in Markdown under **Admin →
+Settings**; they are shown at `/rules` with the date they last changed,
+and every page's footer links to them. Whoever joins while there are
+rules, by passkey or through a sign-in provider, is shown them and
+accepts them first, and when they did is kept, in their data export too.
+Each forum can add rules of its own under **Admin → Categories &
+forums**, shown above its topics and on its **New topic** page, and
+importing from phpBB brings them. Migration 0055. See
+[Configuration](configuration.md#the-forums-rules).
+
+Display names: members choose what the forum calls them under
+**Settings → Profile**, in any letters, and pages, feeds, bot messages
+and email show it; the username stays in profile links, @mentions and
+sign-in. No two members go by one name, look-alike letters included.
+`rustbb import phpbb` and `rustbb import smf` give each account the name
+it had there, so a member renamed `Ivan_Petrov` still shows as
+`Иван Петров`. Migration 0045. See
+[Moderation](moderation.md#display-names).
+
+Profile fields: under **Admin → Profile fields**, fields of text, a link,
+a number or a choice that members fill in under Settings and profiles
+show, beside posts too if asked; a required field is filled in before a
+member's first topic or reply. The importers bring phpBB's custom
+profile fields and SMF's custom fields with members' values. Migration
+0047. See [Moderation](moderation.md#profile-fields).
+
+Friends: **Add friend** on a profile, a list under **Settings →
+Friends**, friends first in who is online, and private messages from
+everyone, friends only or nobody under **Settings → Private messages**.
+Only the member sees whom they call a friend. The importers bring
+phpBB's friends and SMF's buddy lists, and an SMF member who took
+messages only from buddies takes them from friends only, instead of
+none. Migration 0046. See [Moderation](moderation.md#friends).
+
+Statistics and birthdays: the front page ends with the forum's
+statistics (posts, topics, members, and the newest member where it shows
+who is online) and today's birthdays. Members give a birthday under
+**Settings → Profile**, with or without the year, shown on their profile
+and on the front page only if they choose; it is in their data export.
+Importing from phpBB or SMF brings members' birthdays. Migration 0057.
+See [Configuration](configuration.md#members-and-who-is-online).
+
+The member list and who is online: `/members`, linked in the header,
+lists the members by name, newest first or by number of posts, and finds
+them by part of their name. The front page shows who was here in the last
+15 minutes, members by name and visitors as a count; a member can leave
+themselves out under **Settings**. Members see both, visitors only if
+**Admin → Settings** says so. phpBB's and SMF's member list addresses
+redirect to it. Migration 0033 adds the member's choice
+([Configuration](configuration.md#members-and-who-is-online)).
+
+Member groups: administrators make groups under **Admin → Groups** (or
+with `rustbb group`) and put members in them, and a forum can be for
+**Staff and the groups named**: its groups' members read it and post as
+its post setting allows, and everyone else finds it as they find a
+staff-only forum, everywhere. A member sees their groups on their
+profile, others only the groups shown. Groups make nobody a moderator.
+Migration 0032 adds the groups ([Moderation](moderation.md#groups)).
+The phpBB and SMF importers bring the groups that could read a forum
+closed to members (phpBB's groups an administrator made, SMF's
+membergroups, not those that go by post count), with their members, and
+such forums are for those groups instead of staff only. Posts that waited
+for approval now come with their attached files
+([Importing](importing.md#what-comes-over)).
+
+### Posts and topics
+
+Sorting a forum's topics: above a forum's topic list, readers sort it by
+the last post, when each topic was started, replies, views or title,
+either way, and show only topics with a post in the last day, week, month
+or year; pinned topics stay on top. The choice is in the address, so the
+pages keep it. No migration. See
+[Moderation](moderation.md#sorting-a-forums-topics).
+
+Why a post was edited: the edit form takes an optional reason, one line
+of up to 255 characters, shown after "edited" on the post and with each
+version in its edit history. A moderator editing someone else's post
+gives it the same way, and the log keeps it. The importers bring
+phpBB's and SMF 2.1's edit reasons. Migration 0062. See
+[Edit history](moderation.md#edit-history).
+
+Attachments where the post puts them: `![text](attachment:N)` shows a
+post's Nth attachment in its text, at its size, instead of under the
+post; **Insert** buttons by each attachment and each file chosen write it
+at the cursor, and removing an attachment renumbers the text. Importing
+from phpBB (`[attachment=N]`) and SMF 2.1 (`[attach id=N]`) puts images
+back where they were in the text. No migration. See
+[Moderation](moderation.md#images-and-files).
+
+Files that are not images: a post can carry PDFs, text, archives and
+office documents along with its images, up to four in all, each up to
+`RUSTBB_UPLOAD_MAX_MB`. They are kept as they came, listed under the post
+with their names and sizes, and only ever downloaded; web pages, SVG,
+scripts and programs are refused, and so is a file that does not begin as
+its type does ([the types](moderation.md#images-and-files)). New
+members' limits count them as images. The phpBB and SMF importers bring
+them too, where they used to leave them out, and SMF's topics that waited
+for approval now come over waiting, as its replies do. Migration 0031
+adds the file's name to the uploads.
+
+Images from other sites: an image in a post or a private message whose
+address is on another site (`![text](https://…)`, and the `[img]` the
+importers bring, which now come over as images) is shown again, fetched
+by the forum rather than the reader's browser and served from the
+forum's own address, so the other site learns neither the reader nor
+the page. Only over HTTP or HTTPS on ports 80 and 443, to addresses on
+the public internet, checked again after each redirect; up to the upload
+limit; decoded and encoded again as uploads are, so never SVG. Kept in
+`remote/` in the uploads directory up to `RUSTBB_REMOTE_IMAGES_MB` (500
+by default), the least recently shown going first; one that cannot be
+fetched stays a link and is not tried again for a day. Administrators
+turn it off under **Admin → Settings**. Migration 0056. See
+[Moderation](moderation.md#images-from-other-sites).
+
+Spoilers: text between `>!` and `!<` stays hidden until a reader clicks,
+taps or reaches it with the keyboard, and a quote whose first line starts
+`>!` hides behind **Spoiler**, which opens it, with no JavaScript. Quoting
+keeps them hidden; search results, feeds, link previews and excerpts say
+"[Spoiler]" instead. The phpBB importer brings a forum's own `[spoiler]`
+BBCode as spoilers, the SMF one the usual mods' `[spoiler]`, both with
+their titles. No migration. See [Moderation](moderation.md#spoilers).
+
+Signatures: members write one under **Settings → Profile**, up to 300
+characters and three lines of Markdown without images or headings,
+shown under each of their posts in topics. **Show signatures under
+posts** there hides everyone's. A forum's moderators can clear a
+member's signature, which the log records; a member timed out from
+posting cannot change theirs. The phpBB and SMF importers bring
+signatures as signatures, cut to fit, instead of into "About me". In
+the data export; deleting an account clears it. Migration 0039 adds
+the signature
+([Moderation](moderation.md#signatures)).
+
+Drafts: what a member types into a reply, a new topic or a new private
+message is kept on the server, one draft for each place, saved a few
+seconds after they stop typing (or with **Save draft** without a
+script), and fills the form in again when they come back. `/drafts`
+lists them to go on writing or delete. Posting clears a draft, one left
+alone for 90 days goes, and attached files are not kept. The phpBB and
+SMF 2.1 importers bring members' drafts of replies and topics. Migration
+0035 adds them ([Moderation](moderation.md#drafts)).
+
+Bookmarks: **Bookmark** above any post keeps it on the member's own list
+at `/bookmarks`, linked in the header, newest first, with a note if they
+want one. Nobody else sees it. A bookmark of a post they can no longer
+read is hidden until they can again, and deleted posts drop off. The data
+export lists bookmarks, and deleting an account deletes them. Migration
+0034 adds them ([Moderation](moderation.md#bookmarks)).
+
+Blocking hides posts: a member who blocks someone, as for private
+messages, now sees each of their posts folded to one line they can open,
+their topics marked in forum lists, and no notifications of their posts.
+Moderators see everything as it is in the forums they moderate
+([Moderation](moderation.md#private-messages)).
+
+New posts and unanswered topics: **New posts** in the header lists
+every topic with posts the member has not read, across the forums they
+may read, newest first, each linking to its first unread post, with
+**Mark all read**. **Unanswered**, on the front page, lists open topics
+nobody has replied to yet, for visitors too. Both leave out topics by
+members one blocks. No migration
+([Moderation](moderation.md#new-posts-and-unanswered-topics)).
+
+Advanced search: search can be narrowed to posts by a member, to titles
+only, and to the last day, week, month or year, and ordered newest
+first; a member's name alone lists all their posts, and each profile
+links to them (**All posts**). phpBB's and SMF's links to a member's
+posts lead there. See [Moderation](moderation.md#search).
+
+Subforums: under **Admin → Categories & forums**, a forum can sit
+inside another forum of its category, to any depth; moving a forum to
+another category takes its subforums along, and deleting one asks where
+they go. A forum's page lists its subforums above its topics; the front
+page names them under their parent, whose topics, posts, last post and
+"New posts" mark include them. Breadcrumbs show the way down. Each
+keeps its own access and moderators, and readers see only those they
+may read. The phpBB and SMF importers keep forums inside forums instead
+of joining their names. Migration 0040 adds the parent
+([Moderation](moderation.md#subforums)).
+
+Forums that are links: under **Admin → Categories & forums**, a forum
+with no topics and no subforums can be given an address (`https://…`,
+`http://…`, or a path on the forum) and becomes a link in the forum
+list, marked **Link**, with how many times it was followed; it holds no
+topics, moderators or watches and stays out of search and the sitemap.
+Importing brings phpBB's links and SMF's redirect boards as such, with
+their counts. Migration 0059. See
+[Moderation](moderation.md#forums-that-are-links).
+
+How often a topic is read: a forum's topic list has a Views column, and
+a topic's page says how many times it was read; once an hour for each
+member and each visitor's network, not for the topic's author or
+crawlers, counted in memory and written every minute, with nothing
+recording who read what. Importing brings phpBB's and SMF's views.
+Migration 0060. See [Moderation](moderation.md#how-often-a-topic-is-read).
+
+The forum as an app: every forum has a web app manifest, so browsers
+offer to install it and phones add it to their Home Screen, where it
+opens in a window of its own with the forum's name, header colour and
+icon. Administrators upload the icon under **Admin → Settings**; until
+then it is a speech bubble in the header colour. On an iPhone or iPad, a
+forum opened from the Home Screen takes browser push, and **Notify this
+browser** says to add it there first. Pages also have the icon for their
+browser tab. Migration 0052. See
+[Configuration](configuration.md#the-forum-as-an-app).
+
+### Notifications and private messages
+
+Notifications on the forum: a bell in the header shows how many are new,
+kept current by live updates, and opens a list of replies to one's
+topics, mentions, replies in watched topics, new topics in watched forums,
+private messages, and for moderators reports and posts that wait, newest
+first. News of one topic is one line while unread ("3 new replies");
+opening one marks it read, and **Mark all read** clears the count. It
+needs no Telegram account or email address, so the **Watch** buttons and
+**Settings → Notifications** are there without a bot or mail server.
+Kept 90 days, at most 500 a member; in the data export. Migration 0050.
+See [Moderation](moderation.md#notifications).
+
+Browser push: under **Settings → Notifications**, **Notify this browser**
+has the forum send notifications to that browser or phone, as it sends
+them by Telegram, with no app and no third-party account, on any forum,
+with or without a bot or mail server. Each is encrypted for the browser
+(RFC 8291) and signed with the forum's own key (VAPID, RFC 8292), made
+on first use and kept in the database, so the push service sees only
+that something was sent. Only Google's, Mozilla's, Apple's and
+Microsoft's push services' HTTPS addresses are taken. Up to ten browsers
+a member, listed with **Remove**; one its push service says is gone is
+removed. The service worker is `/sw.js`. No new dependency. Migration
+0051. See [Moderation](moderation.md#notifications-in-the-browser).
+
+Notifications by email:
+
+- With a mail server in `RUSTBB_SMTP_HOST` and `RUSTBB_SMTP_FROM` (and
+  `RUSTBB_SMTP_PORT`, `RUSTBB_SMTP_SECURITY`, `RUSTBB_SMTP_USER`,
+  `RUSTBB_SMTP_PASSWORD`), members can get their notifications by email:
+  under **Settings → Notifications** they add an address, confirmed by a
+  link sent to it, and choose Telegram, email or both. Members without
+  Telegram, who got none until now, get email. Off without a mail server.
+  See [Email](email.md).
+- Email is for notifications only, never for signing in. Each one has a
+  one-click unsubscribe link (RFC 8058) that stops all email and removes
+  the address. The address is in the member's data export and goes with
+  the account.
+- RustBB's own small SMTP client sends them, over STARTTLS or TLS with the
+  certificate checked, through the TLS library and roots already in the
+  binary: no new dependencies. `rustbb check` connects, starts TLS and
+  signs in (migration 0026 adds the address, the choice and each queued
+  notification's way).
+
+A daily digest: members who get email choose under **Settings →
+Notifications** one email a day, at an hour they pick (in UTC), instead
+of one for each reply, mention, new topic in a watched forum and private
+message. It lists each with its link, leaves out what no longer needs
+telling, and is not sent on a day with nothing new. Telegram messages,
+and moderators' messages about reports and waiting posts, still come at
+once. Migration 0048. See [Email](email.md#a-daily-digest).
+
+Watching forums: **Watch** at the top of a forum sends a message, by the
+bot or email, about every new topic in it, as a watched topic does about
+replies, under the same switch. **Settings → Watched** lists forums and
+topics, each with **Stop watching**. Only forums the member may read,
+checked again when the message goes; a topic by someone they block sends
+nothing. The phpBB and SMF importers bring members' watched forums and
+topics (phpBB's `forums_watch` and `topics_watch`, SMF's `log_notify`).
+The Watch buttons now also show on a forum with a mail server and no
+bot. Migration 0038 adds the watches
+([Telegram](telegram.md#notifications)).
+
+Messages to every member: under **Admin → Message members**, an
+administrator sends one message to every member, or to a group's. Each
+sees it under the bell and gets it by Telegram, email or browser push
+as they get notifications, never in a digest, unless they turned such
+messages off under **Settings → Notifications**; banned members get
+nothing. The log notes who sent what to whom. Importing keeps who
+declined phpBB's mass email or SMF's newsletters. Migration 0061. See
+[Moderation](moderation.md#messages-to-every-member).
+
+Conversations of several: **New message** to several usernames,
+separated by commas, starts a private conversation of up to ten members
+with a title. Any member writes in it, adds others (who read from when
+they join) and can leave. The importers bring a phpBB or SMF message
+sent to several members as one such conversation instead of one for
+each pair. Migration 0044. See
+[Moderation](moderation.md#private-messages).
+
+### Moderation
+
+How long a post can be edited: under **Admin → Settings**, an
+administrator sets how many minutes after posting members may still
+edit their posts (no limit by default, as before); after that the post
+has no **Edit** for its author. A moderator can also lock one post
+against its author's edits, and unlock it; the author sees "editing
+locked", and the log records both. Moderators can always edit. The
+importers bring phpBB's `edit_time` and its locked posts, and SMF's
+`edit_disable_time`. Migration 0063. See
+[Moderation](moderation.md#how-long-a-post-can-be-edited).
+
+First posts that wait for a moderator: **Admin → Settings** can hold up to
+five of a new member's first posts (0, the default, holds none). Only the
+author, who sees them marked as waiting, and the forum's moderators see
+them, under **Waiting for a moderator** on the Reports page, counted in
+the header. **Approve** puts the post in the forum as if just written,
+with its notifications, and trusts the member; **Delete** drops it.
+Nothing else counts, searches, lists or announces a waiting post. The
+phpBB importer brings topics and replies that waited for approval over
+as waiting, and the SMF importer such replies, instead of leaving them
+out. Moderators hear of each waiting post as of a report, by the bot or
+by email, with a link to the queue (the same switch under **Settings →
+Notifications** turns both off). See
+[Moderation](moderation.md#first-posts-that-wait-for-a-moderator).
+
+New members are limited until trusted: until they have been here a day
+and written two posts (**Admin → Settings**; 0 and 0 for no limits),
+their posts and bio cannot hold links or images, and they can start
+private conversations only with staff. Each refusal says when it ends.
+Moderators everywhere can trust a member at once, or take trust away, on
+their profile. Members from before the upgrade, and imported members who
+had posted, start trusted. See [Moderation](moderation.md#new-members).
+
+Removing a spammer in one step: **Remove as spammer** on a member's
+profile, for moderators everywhere and administrators, bans them for good
+and erases every topic, post, poll, reaction and private message of
+theirs, with their bio and avatar; notifications about their posts that
+have not gone out are dropped, and reports of them closed. Optionally the
+addresses they signed in from are banned for 30 days. A page says what
+goes first; the log gets one entry. Not for moderators or administrators.
+`rustbb user purge` does the same on the server. See
+[Moderation](moderation.md#removing-a-spammer).
+
+Warnings: a forum's moderators can **Warn** a member about a post, with
+a reason the member is shown by the bot or email and under **Settings →
+Warnings**, with a notice on every page until they read it, and without
+who gave it. Moderators see a member's warnings on the profile and can
+withdraw one; the log records both. Moderators and administrators cannot
+be warned. Migration 0036 adds them ([Moderation](moderation.md#warnings)).
+
+Time out from posting: moderators everywhere and administrators can stop
+a member posting for 1 to 30 days with a reason, from the profile or with
+`rustbb user timeout <username> <days>`. The member still signs in and
+reads; every page tells them until when and why. It ends by itself or
+with **End time out**, and **Admin → Bans** lists time outs with the bans.
+Migration 0037 adds it to the account
+([Moderation](moderation.md#time-out-from-posting)).
+
+Notes on members: on a member's profile, the forum's moderators and
+administrators write notes about them for each other, up to 1,000
+characters in Markdown, listed with who wrote each, newest first together
+with the member's warnings. The member never sees them on the forum; their
+data export has them without who wrote them. A note is deleted by its
+writer or an administrator, and the log records both. Importing from
+phpBB brings its moderators' notes on members. Migration 0053. See
+[Moderation](moderation.md#notes-on-members).
+
+Many topics at once: on a forum's page its moderators tick topics and
+**Lock**, **Unlock**, **Pin**, **Unpin**, **Move** or **Delete** them
+together, after one page that names them and asks; each is logged as if
+done alone, and deleted ones can be restored as before. Works without
+JavaScript. See [Moderation](moderation.md#many-topics-at-once).
+
+Announcements everywhere: moderators of every forum can **Pin everywhere**
+a topic, which then heads the front page and every forum's list, for
+whoever may read its forum; **Unpin** ends it, and the log records both.
+The phpBB importer brings global announcements this way instead of
+pinning them in their own forum. Migration 0043. See
+[Moderation](moderation.md#announcements).
+
+Restoring deleted topics: a topic a moderator deletes is hidden for 30
+days instead, with its posts, and its forum's moderators find it under
+**Reports → Deleted topics**, where **Restore** puts it back with its
+posts, poll and bookmarks; both are logged. After 30 days it goes for
+good. A member deleting their own topic with no replies, removing a
+spammer and deleting an account with "erase my posts" still delete at
+once. Migration 0042 adds when and by whom a topic was deleted
+([Moderation](moderation.md#deleted-topics)).
+
+Ranks: **Admin → Ranks** makes titles that come with a number of posts
+("Newcomer" from 0, "Regular" from 100) and special ranks, each with an
+optional small image. Administrators give special ranks under **Admin →
+Users**, which the log records. A member's rank shows under their name
+beside each post and on their profile. The phpBB importer brings
+`ranks` and members' special ranks, the SMF one post-count groups as
+ranks. Migration 0041 adds the ranks and copies the uploads table to
+allow their images ([Moderation](moderation.md#ranks)).
+
+Censored words: **Admin → Settings** takes a list of words, each shown
+as asterisks or as a replacement, matched whole and without regard to
+case, with `*` for any letters. They are replaced wherever text is
+shown: posts, titles, polls, private messages, profiles, search results,
+feeds, link previews and notifications. What was written is kept, so
+editing shows it and a new list changes every page. The phpBB and SMF
+importers bring the forum's list. No migration
+([Moderation](moderation.md#censored-words)).
+
+Viewing the forum as a member: once the server allows it with `rustbb
+settings set impersonation on`, Admin → Users has **View as**, which shows
+the forum as that member sees it, with a banner and **Stop viewing** on
+every page, for half an hour at most. Nothing changes while viewing: forms
+are refused, and topics stay unread. The member's private messages are
+listed without their text and do not open, and their email address is
+hidden. Never as an administrator or a banned member. Starting and
+stopping go to the moderation log. Off by default, and an administrator
+cannot switch it on from the browser. See [Moderation](moderation.md#viewing-the-forum-as-a-member).
+
+### Running a forum
+
+Backups by the forum itself:
+
+- With `RUSTBB_BACKUP_PATH` set, a running forum backs itself up there
+  every day: a consistent copy of the database and the new uploads. It
+  keeps the last seven days and four weeks, and removes older copies and
+  the uploads none of the kept copies has. A failed backup is logged,
+  shown on the Admin page, and tried again an hour later.
+- `rustbb restore` puts a backup back on a stopped forum: the newest by
+  default, checked first, with the database it replaces kept beside it.
+  A serving forum now holds a lock, `rustbb.db.lock` beside the database,
+  so restoring, or starting a second server on the same database, is
+  refused while it runs.
+- Admin and `rustbb check` show the newest backup, and warn when there
+  are none, the newest is more than two days old, or they sit on the
+  database's own disk; `rustbb_backup_time_seconds` is for alerts. See
+  [Deployment](deployment.md#backups).
+- Off-site copies: with `RUSTBB_BACKUP_S3_*` and
+  `RUSTBB_BACKUP_RECIPIENT` set, each copy and upload also goes to
+  S3-compatible object storage (AWS, Backblaze B2, Cloudflare R2,
+  Hetzner, SeaweedFS), encrypted on the server to an age public key. The
+  server holds only the public key, so neither the storage nor anyone
+  who takes the server can read them. The bucket keeps copies by the same
+  rule. `rustbb backup-key` makes the key pair; `rustbb restore --bucket
+  --identity FILE` brings a forum back on a new server, and any copy also
+  opens with the age tool. `rustbb check` asks the bucket whether the key
+  works; `rustbb_backup_offsite_time_seconds` is for alerts. See
+  [Deployment](deployment.md#off-site-copies).
+- New in the binary for that: x25519-dalek and curve25519-dalek
+  (BSD-3-Clause), for the keys; see `rustbb licenses`.
+
+Sign-in that cannot strand a forum:
+
+- `rustbb check` warns when Telegram is set up but the forum is not on
+  `https://` port 443, where alone Telegram's login widget appears; and,
+  online, asks the widget, as a browser would, whether it may appear on
+  the forum's address, explaining "Bot domain invalid" (fix `/setdomain`
+  with the bare domain) and "oauth.telegram.org refused to connect" (the
+  port).
+- `rustbb check` fails, and the server logs at every start, when no way to
+  sign in can work and the forum has no administrator yet, or when
+  registration is closed and nobody can open it. Until now it said all
+  was well, and `RUSTBB_ADMIN_TELEGRAM_ID` hid the missing administrator
+  even where Telegram could not work.
+- The docs explain port 443, the bare domain for `/setdomain`, both
+  symptoms, and what to do when nobody can sign in ([Sign-in](sign-in.md#nobody-can-sign-in)).
+- `rustbb settings get` prints the site settings, and `rustbb settings set`
+  changes the registration mode, name, language or sign-up with a passkey
+  from the server, for a forum nobody can sign in to yet or a setup by
+  script. A running forum rereads its settings every minute, so it needs
+  no restart.
+
+### Importing from phpBB and SMF
+
+Banned addresses from phpBB and SMF: `rustbb import phpbb` and `rustbb
+import smf` bring the address bans in force, with their reason and end,
+as banned addresses under **Admin → Bans**. phpBB's `203.0.113.*` and
+SMF's ranges become the fewest ranges (CIDR) that cover exactly what
+they covered; a ban that no few ranges cover exactly, one wider than
+/16, one holding an address phpBB excluded from bans, and bans of email
+addresses and host names stay behind, and the import counts them. No
+migration. See [Moving from phpBB or SMF](importing.md).
+
+Warnings and bookmarks from phpBB and SMF: `rustbb import phpbb` brings
+the warnings phpBB's moderators gave, with the reason from its log, who
+gave each and the post it was about, and members' bookmarked topics, as
+bookmarks of each topic's first post; `rustbb import smf` brings 2.0's
+and 2.1's warnings. They come already seen, so members get no notice of
+old warnings. The import counts both. No migration. See
+[Moving from phpBB or SMF](importing.md).
+
+`rustbb import smf` reads SMF 1.1 too, whose tables spell their columns
+`ID_MEMBER` and `posterTime`: members, boards with 1.1's permission modes,
+topics, posts, polls and private messages; not its attached files yet. With
+`--messages`, private messages from or to members whose accounts were
+deleted now come over as well, in conversations with the `guest` account,
+instead of being left out. See [Moving from SMF](importing.md#moving-from-smf).
+
+SMF 1.1's attached files: `rustbb import smf --files` brings them with
+their posts, and members' avatars kept among them, finding each under the
+name SMF 1.1 gave it (the attachment's number, the name made plain and its
+MD5, or the plain name alone), as it does 2.0's and 2.1's. No migration.
+See [Moving from phpBB or SMF](importing.md).
+
+phpBB 3.0 and 3.1 formatting: posts, signatures and private messages an
+upgraded board still keeps as phpBB 3.0 or 3.1 stored them come over with
+their formatting, as 3.2's do, instead of as plain text: bold, italics,
+links, quotes with their author, code and lists. No migration. See
+[Moving from phpBB or SMF](importing.md).
+
+phpBB's smilies as emoji: the smilies phpBB comes with (`:)`, `:D`,
+`;)`, `:lol:`, `:roll:` and the others) come over as emoji, the same as
+SMF's, in posts, signatures and private messages, from phpBB 3.2's
+format and from 3.0's and 3.1's alike, instead of as their codes. A
+forum's own smilies keep their code. No migration. See
+[Moving from phpBB or SMF](importing.md).
+
+SMF's likes: `rustbb import smf` brings SMF 2.1's likes of posts as 👍
+reactions by the members who gave them, instead of leaving them out
+([Importing](importing.md#moving-from-smf)).
+
+Accounts for names: `rustbb import phpbb` and `rustbb import smf` take
+`--name-accounts`, which gives the posts of guests and of members whose
+accounts were deleted there an account for each name they were written
+under, instead of one `guest` account for all; private messages from a
+deleted member come from theirs too. Such an account can be handed over
+with a claim code like a member's ([Importing](importing.md)).
+
 ## 0.9.2
 
 The first published 0.9 release. 0.9.0 and 0.9.1 were tagged but never

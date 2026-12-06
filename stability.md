@@ -46,8 +46,17 @@ These addresses keep working, for links, bookmarks, feed readers, search engines
 | `/t/{id}`, `/t/{id}/{slug}` | A topic; a topic [merged into another](moderation.md#splitting-and-merging-topics) redirects there, as do its other addresses below |
 | `/p/{id}` | A post, on its page of its topic |
 | `/unread/{id}` | A topic's first unread post |
+| `/new` | Topics with posts the member has not read |
+| `/unanswered` | Open topics nobody has replied to |
 | `/u/{username}` | A member's profile |
-| `/search` | Search, with the words in `q` |
+| `/search` | Search, with the words in `q`, the forum in `f`, the author's name in `a`, titles only with `t=1`, the last `day`, `week`, `month` or `year` in `d`, and newest first with `s=new` |
+| `/bookmarks` | The member's own bookmarks |
+| `/notifications` | The member's own notifications, under the bell |
+| `/manifest.webmanifest` | The forum's web app manifest, which installed copies of the forum read again |
+| `/sw.js` | The service worker that shows browser push notifications; browsers keep its address |
+| `/drafts` | The member's own drafts |
+| `/settings/warnings` | The member's own warnings |
+| `/members` | The member list, ordered by `sort` (`name`, `joined` or `posts`), with names containing `q` |
 | `/login` | The sign-in page |
 | `/media/{name}` | An uploaded image or avatar |
 | `/feed.atom`, `/feed.rss` | The forum's newest topics, as Atom and RSS feeds |
@@ -78,12 +87,37 @@ A custom stylesheet may use these classes. Each keeps its meaning across 1.x.
 | `crumbs` | The breadcrumb trail, or a page's heading in its place |
 | `page-title` | A page's heading row |
 | `site-description` | The forum's description on the front page |
+| `online` | Who is online, below the forums on the front page |
+| `orders` | The orders a list can be shown in, such as the member list's |
+| `members-search` | The search by name above the member list |
+| `topic-order` | The choice of how a forum's topics are sorted, and how far back they go |
+| `bell` | The bell in the header, which opens the member's notifications |
+| `bell-count` | How many notifications are new, on the bell; hidden at none |
+| `notices` | The member's list of notifications |
+| `unread` | A notification the member has not opened |
+| `notices-read` | **Mark all read** above the notifications |
+| `push-browsers` | The browsers a member gets push notifications in, under Settings |
+| `bookmark` | A bookmark on the member's list |
+| `excerpt` | The start of a bookmarked post's or a draft's text |
+| `draft` | A draft on the member's list |
+| `draft-status` | Under a form: when its draft was saved |
+| `blocked` | A post by someone the member blocks, folded |
+| `blocked-post` | The line a folded post shows, and what opens it |
+| `warning` | A warning, on the member's list or their profile |
+| `withdrawn` | A warning that was withdrawn |
+| `reason` | A warning's reason |
+| `note` | A moderators' note on a member, on their profile |
 | `panel` | A box with a heading: a list, a form or a section |
 | `pad` | Padding inside a panel |
 | `stack` | Content inside a panel, with space between its parts |
 | `list` | A table of forums, topics, members or other entries |
 | `title` | A search result's title |
 | `desc` | The description under a forum's name |
+| `subforums` | The subforums named under a forum's name |
+| `indent` | One step of a subforum's indent on Admin → Categories & forums |
+| `announcements` | The topics pinned for all forums, on the front page and forum pages |
+| `pick` | The column of boxes that ticks topics on a forum's page, for its moderators |
+| `bulk` | The buttons under a forum's topics that act on the ticked ones |
 | `num` | A column of numbers |
 | `last` | The column with the last post |
 | `meta` | The line above a post's text: when it was written, and its tools |
@@ -96,12 +130,19 @@ A custom stylesheet may use these classes. Each keeps its meaning across 1.x.
 | `lock` | A label for something locked or restricted |
 | `post` | A post |
 | `post-body` | The text of a post |
+| `spoiler` | A [spoiler](moderation.md#spoilers): a `<details>` for a quote, a `<span>` for text within a line |
 | `author` | The column with a post's author |
 | `avatar` | A member's picture |
 | `name` | The author's name beside a post |
+| `rank` | A member's rank, beside their posts and on their profile |
+| `username` | A member's @username under their display name on their profile, when the two differ |
+| `rank-image` | A rank's image |
+| `field` | One of a member's profile fields beside their post |
 | `content` | A post's text and its tools, beside the author |
 | `tools` | A post's buttons and links |
 | `attachments` | The images attached to a post |
+| `files` | The list of other files attached to a post, to download |
+| `signature` | The author's signature under a post |
 | `reactions` | The reactions under a post |
 | `reaction` | One reaction: a count, or a button to leave or take it back |
 | `react` | The full choice of reactions behind the "React" button |
@@ -140,6 +181,9 @@ A custom stylesheet may use these classes. Each keeps its meaning across 1.x.
 | `error` | A message that something went wrong |
 | `error-page` | The page shown for an error |
 | `logo-preview` | The logo on the settings page |
+| `app-icon` | The app icon on the settings page |
+| `rules-box` | The forum's rules where one joins, and a forum's on its New topic page, in a box that scrolls |
+| `forum-rules-edit` | A forum's rules, folded in its row under Categories & forums |
 | `sr-only` | Text only for screen readers |
 | `w-xs`, `w-s`, `w-m`, `w-l`, `w-xl` | Widths of form fields, from extra small to extra large |
 

@@ -1,6 +1,6 @@
 # RustBB
 
-A classic bulletin board in one executable, with SQLite built in. Version 0.9.2.
+A classic bulletin board in one executable, with SQLite built in. Version 0.10.0.
 
 - **Categories, forums, topics and posts**, with Markdown that is sanitized on output, search across them, and what is new since a member last looked.
 - **Easy to follow and to find:** Atom and RSS feeds for the forum, each forum and each topic, a sitemap, canonical addresses, and link previews in chats and social networks.
@@ -22,7 +22,7 @@ Archives for Linux (static, x86_64 and arm64), macOS and Windows are in [the rel
 The [Docker image](docker.md), for amd64 and arm64:
 
 ```sh
-docker run -d -p 8080:8080 -v rustbb:/var/lib/rustbb --env-file env ofkindness/rustbb:0.9.2
+docker run -d -p 8080:8080 -v rustbb:/var/lib/rustbb --env-file env ofkindness/rustbb:0.10.0
 ```
 
 ## Documentation
@@ -30,6 +30,7 @@ docker run -d -p 8080:8080 -v rustbb:/var/lib/rustbb --env-file env ofkindness/r
 - [Getting started](getting-started.md): a forum on a fresh server, step by step.
 - [Sign-in](sign-in.md): Telegram, OpenID Connect, GitHub and passkeys.
 - [Telegram](telegram.md): the bot, the first administrator, invitations and requests.
+- [Email](email.md): notifications by email, through your mail server.
 - [Configuration](configuration.md): every setting.
 - [Deployment](deployment.md): systemd, a web server in front, backups.
 - [Docker](docker.md): the image, a Compose file and the command line in a container.
