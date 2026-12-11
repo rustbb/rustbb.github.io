@@ -41,7 +41,7 @@ If you pinned `api.telegram.org` to an IPv4 address in `/etc/hosts` because 0.4 
 ## With Docker
 
 ```sh
-docker pull ofkindness/rustbb:0.10.0
+docker pull ofkindness/rustbb:0.10.1
 docker rm -f rustbb
 docker run -d --name rustbb ...    # as before, with the new tag
 ```
@@ -66,7 +66,7 @@ sha256sum -c --ignore-missing SHA256SUMS    # shasum -a 256 -c on macOS
 The image is signed the same way, and carries its software bill of materials (CycloneDX) as a signed attestation:
 
 ```sh
-cosign verify ofkindness/rustbb:0.10.0 \
+cosign verify ofkindness/rustbb:0.10.1 \
     --certificate-identity https://github.com/rustbb/rustbb/.github/workflows/publish.yml@refs/heads/main \
     --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```

@@ -6,6 +6,26 @@ rolled back without the backup taken before the upgrade.
 
 A release tag `vX.Y.Z` needs a `## X.Y.Z` section here.
 
+## 0.10.1
+
+A security fix: one request could stop a forum (below). Does not migrate
+the database: from 0.10.0, upgrade the package, the binary or the image,
+and restart. From 0.9.2 or 0.8, read 0.10.0's section first, since 0.10.0
+migrates.
+
+- **serde_json** 1.0.154 to 1.0.157, for three advisories. One affects
+  every published release, 0.8.0, 0.9.2 and 0.10.0: RUSTSEC-2026-0650, a
+  stack overflow. A request of under 100 KB to passkey sign-in or sign-up,
+  sent before signing in, stopped the forum. It works on any forum where
+  passkeys can (served over HTTPS). systemd and Docker start the forum
+  again, but the request can be sent again. Upgrade. RUSTSEC-2026-0649
+  (a `RawValue` read from a map) and RUSTSEC-2026-0659 (map keys of type
+  `bool`) don't reach RustBB's code, which does neither.
+- The FreeBSD package repository holds only the newest release, as it has
+  since 0.10.0 was published: with several, `pkg upgrade` kept a forum on
+  0.9.2 rather than offer it 0.10.0. Each release keeps its packages as
+  files.
+
 ## 0.10.0
 
 Notifications on the forum, by email and by browser push; signing up with
